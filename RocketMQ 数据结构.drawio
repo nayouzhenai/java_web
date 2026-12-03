@@ -1,10 +1,10 @@
 <mxfile host="app.diagrams.net">
   <diagram id="7DMKDRZbvzV0KcuCLMRA" name="第 1 页">
-    <mxGraphModel dx="1412" dy="1016" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+    <mxGraphModel dx="1694" dy="1219" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="slot" parent="1" style="swimlane;startSize=28;html=1;rounded=1;shadow=0;sketch=1;curveFitting=1;jiggle=2;" value="TimerWheel 槽（32 字节，timerwheel 文件，每时间格一个）" vertex="1">
+        <mxCell id="slot" parent="1" style="swimlane;startSize=28;html=1;rounded=1;shadow=0;fillColor=#ffe6cc;strokeColor=#d79b00;sketch=1;curveFitting=1;jiggle=2;" value="TimerWheel 槽（32 字节，timerwheel 文件，每时间格一个）" vertex="1">
           <mxGeometry height="116" width="760" x="40" y="40" as="geometry" />
         </mxCell>
         <mxCell id="f1" parent="slot" style="rounded=1;whiteSpace=wrap;html=1;" value="timeMs&lt;br&gt;8B&lt;br&gt;10:03:00" vertex="1">
