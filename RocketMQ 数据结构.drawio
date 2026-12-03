@@ -23,7 +23,7 @@
           <mxGeometry height="64" width="136" x="564" y="36" as="geometry" />
         </mxCell>
         <mxCell id="tlTitle" parent="1" style="text;html=1;" value="TimerLog（append-only，52 字节定长记录，物理写入顺序 A → B → C）" vertex="1">
-          <mxGeometry height="30" width="760" x="40" y="200" as="geometry" />
+          <mxGeometry height="30" width="398" x="40" y="200" as="geometry" />
         </mxCell>
         <mxCell id="recA" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;b&gt;Rec A · msg1&lt;/b&gt;&lt;br&gt;@0x00A0 最先写入&lt;br&gt;prev = -1（链尾）&lt;br&gt;offsetPy/sizePy → CommitLog" vertex="1">
           <mxGeometry height="100" width="180" x="60" y="250" as="geometry" />
@@ -40,7 +40,7 @@
         <mxCell id="eprevB" edge="1" parent="1" source="recB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#82b366;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="recA" value="prev">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="elast" edge="1" parent="1" source="f3" style="edgeStyle=entityRelationEdgeStyle;rounded=1;html=1;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="recC" value="lastPos → 最新记录">
+        <mxCell id="elast" edge="1" parent="1" source="f3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="recC" value="lastPos → 最新记录">
           <mxGeometry relative="1" x="-0.186" as="geometry">
             <mxPoint x="455.9999999999998" y="172" as="sourcePoint" />
             <mxPoint x="648" y="364" as="targetPoint" />
