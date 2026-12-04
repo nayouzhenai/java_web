@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="Fu8jZequVOjDENN5yYxA" name="第 1 页">
+    <mxGraphModel dx="1694" dy="1219" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" value="ByteBuffer 结构与三种工作模式" vertex="1">
+          <mxGeometry height="36" width="720" x="240" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hdrA" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="① 核心结构：四个状态指针" vertex="1">
+          <mxGeometry height="26" width="400" x="80" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="stripA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="底层存储：Heap → 堆内 byte[] hb　|　Direct → 堆外 address　|　Mapped → mmap 文件映射" vertex="1">
+          <mxGeometry height="40" width="1000" x="80" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="tMark" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="268" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lMark" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="mark" vertex="1">
+          <mxGeometry height="20" width="80" x="238" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="tPos" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="548" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lPos" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="position" vertex="1">
+          <mxGeometry height="20" width="80" x="518" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="tLim" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="1056" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lLim" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="limit" vertex="1">
+          <mxGeometry height="20" width="70" x="1030" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="lCap" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="capacity&lt;br&gt;（总容量）" vertex="1">
+          <mxGeometry height="44" width="110" x="1086" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="inv" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;" value="不变式：0 ≤ mark ≤ position ≤ limit ≤ capacity　　|　　remaining = limit − position　　|　　hasRemaining = position &amp;lt; limit" vertex="1">
+          <mxGeometry height="28" width="1000" x="80" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="hdrB" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="② 读写模式切换（Buffer 本身只有一种数据区，靠指针语义切换）" vertex="1">
+          <mxGeometry height="26" width="800" x="80" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="wseg1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="已写数据（0 → position）" vertex="1">
+          <mxGeometry height="40" width="480" x="80" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="wseg2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;" value="空闲区域（position → limit = capacity）" vertex="1">
+          <mxGeometry height="40" width="520" x="560" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="wPos" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="548" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="wPosL" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="position（下一个写入位置）" vertex="1">
+          <mxGeometry height="20" width="220" x="430" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="wLim" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="1056" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="wLimL" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="limit = capacity" vertex="1">
+          <mxGeometry height="20" width="150" x="980" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="rseg1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="待读数据（0 → limit）" vertex="1">
+          <mxGeometry height="40" width="480" x="80" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="rseg2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;" value="不可访问区域（limit → capacity）" vertex="1">
+          <mxGeometry height="40" width="520" x="560" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="rPos" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="68" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="rPosL" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="position = 0（下一个读取位置）" vertex="1">
+          <mxGeometry height="20" width="240" x="86" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="rLim" parent="1" style="shape=triangle;direction=north;html=1;fillColor=#4d4d4d;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="24" x="548" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="rLimL" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;" value="limit（已写数据末尾）" vertex="1">
+          <mxGeometry height="20" width="200" x="450" y="494" as="geometry" />
+        </mxCell>
+        <mxCell id="eFlip" edge="1" parent="1" source="wseg1" style="strokeWidth=2;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="rseg1" value="flip()：position → 0，limit = 原 position（写切读）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eClear" edge="1" parent="1" source="rseg2" style="strokeWidth=2;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="wseg2" value="clear()：position=0, limit=capacity　|　compact()：未读数据前移，转入写模式">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="noteB" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;" value="读操作：get() 使 position++　|　rewind()：position 重置为 0 重读　|　mark() / reset()：标记与回到标记" vertex="1">
+          <mxGeometry height="24" width="1000" x="80" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="hdrC" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;" value="③ 三种工作模式（三个子类，DirectByteBuffer 继承自 MappedByteBuffer）" vertex="1">
+          <mxGeometry height="26" width="800" x="80" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="box1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;① HeapByteBuffer（堆内缓冲区）&lt;/b&gt;&lt;br&gt;&lt;br&gt;获取：ByteBuffer.allocate(n)&lt;br&gt;· 数据存于 JVM 堆内 byte[]&lt;br&gt;· 分配快，受 GC 影响&lt;br&gt;· Socket IO 时需先拷贝到堆外临时缓冲&lt;br&gt;· 支持 array() 直接访问底层数组&lt;br&gt;· 适合中小数据量、频繁创建场景" vertex="1">
+          <mxGeometry height="210" width="340" x="80" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="box2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;② DirectByteBuffer（堆外直接缓冲区）&lt;/b&gt;&lt;br&gt;&lt;br&gt;获取：ByteBuffer.allocateDirect(n)&lt;br&gt;· 数据在堆外物理内存（Off-Heap）&lt;br&gt;· IO 零拷贝，省去堆内↔堆外复制&lt;br&gt;· 不受 GC 搬迁影响（Cleaner 回收）&lt;br&gt;· 分配/释放开销大，适合长生命周期&lt;br&gt;· Netty 池化 Direct Buffer 的基础" vertex="1">
+          <mxGeometry height="210" width="340" x="450" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="box3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=12;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;③ MappedByteBuffer（内存映射缓冲区）&lt;/b&gt;&lt;br&gt;&lt;br&gt;获取：FileChannel.map(READ_WRITE, …)&lt;br&gt;· 基于 mmap 将文件映射到用户空间&lt;br&gt;· 直接读写页缓存，省去用户态/内核态拷贝&lt;br&gt;· 适合大文件随机读写&lt;br&gt;· RocketMQ：MappedFile 底层即它&lt;br&gt;· CommitLog / ConsumeQueue 全靠 mmap 读写" vertex="1">
+          <mxGeometry height="210" width="340" x="820" y="600" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
